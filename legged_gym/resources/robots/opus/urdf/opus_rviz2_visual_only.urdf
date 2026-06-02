@@ -1,0 +1,383 @@
+<?xml version='1.0' encoding='utf-8'?>
+<robot name="opus_urdf_final_combined">
+  <link name="base">
+    <inertial>
+      <origin xyz="-5.9883897840507E-10 -1.27852173292808E-11 0.0468319439148929" rpy="0 0 0" />
+      <mass value="1.10385277758236" />
+      <inertia ixx="0.00178152537700892" ixy="1.22747912365052E-07" ixz="-7.11670659101605E-15" iyy="0.00134803941600029" iyz="6.81427273873405E-14" izz="0.00161296442373662" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://opus_description/meshes/base_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+  </link>
+  <link name="FR_hip">
+    <inertial>
+      <origin xyz="0.0515021948702221 -0.00222231211630641 6.2117404488693E-05" rpy="0 0 0" />
+      <mass value="0.306008924293373" />
+      <inertia ixx="0.000250367719212011" ixy="-4.32432774838534E-08" ixz="3.61874838688788E-07" iyy="0.000379945170380611" iyz="6.55990619221247E-08" izz="0.000183024213673136" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://opus_description/meshes/rf_hip_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="FR_hip_joint" type="revolute">
+    <origin xyz="0.144000000000001 -0.0499998874435837 0.0482497282672308" rpy="0 0 0" />
+    <parent link="base" />
+    <child link="FR_hip" />
+    <axis xyz="1 0 0" />
+    <limit lower="-0.73" upper="0.73" effort="23.7" velocity="30.1" />
+  </joint>
+  <link name="FR_thigh">
+    <inertial>
+      <origin xyz="-0.00049377 -0.045661 -0.027099" rpy="0 0 0" />
+      <mass value="0.46251" />
+      <inertia ixx="0.00091068" ixy="5.2837E-08" ixz="-2.2377E-05" iyy="0.0010948" iyz="-7.3078E-07" izz="0.00020942" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://opus_description/meshes/rf_thigh_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.79216 0.81961 0.93333 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="FR_thigh_joint" type="revolute">
+    <origin xyz="0.065638 -0.02285 0" rpy="0 0 0" />
+    <parent link="FR_hip" />
+    <child link="FR_thigh" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1.5708" upper="3.4907" effort="23.7" velocity="30.1" />
+  </joint>
+  <link name="FR_calf">
+    <inertial>
+      <origin xyz="-0.00198244734523656 0.0140224862722567 -0.0818740349019307" rpy="0 0 0" />
+      <mass value="0.236684974608774" />
+      <inertia ixx="0.000740350686701336" ixy="4.01972020485691E-09" ixz="4.47188743825829E-06" iyy="0.000773731766613845" iyz="-4.34110680360157E-08" izz="6.3670939696332E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://opus_description/meshes/rf_calf_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="FR_calf_joint" type="revolute">
+    <origin xyz="0.00025667 -0.074656 -0.2" rpy="0 0 0" />
+    <parent link="FR_thigh" />
+    <child link="FR_calf" />
+    <axis xyz="0 1 0" />
+    <limit lower="-2.7227" upper="-0.83776" effort="45.43" velocity="15.70" />
+  </joint>
+  <link name="FR_foot">
+    <inertial>
+      <origin xyz="0.000352865850465012 -0.00172659397149622 0.137631608606755" rpy="0 0 0" />
+      <mass value="0.236684974608774" />
+      <inertia ixx="0.000740350686701336" ixy="4.0197202048573E-09" ixz="4.47188743825829E-06" iyy="0.000773731766613845" iyz="-4.34110680360146E-08" izz="6.3670939696332E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://opus_description/meshes/rf_foot_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="rf_foot_joint" type="fixed" dont_collapse="true">
+    <origin xyz="-0.0023353 0.015749 -0.21951" rpy="0 0 0" />
+    <parent link="FR_calf" />
+    <child link="FR_foot" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="FL_hip">
+    <inertial>
+      <origin xyz="0.051502194869796 0.00222231211757551 -6.21174032378047E-05" rpy="0 0 0" />
+      <mass value="0.306008924271813" />
+      <inertia ixx="0.000250367719205216" ixy="4.32432783271567E-08" ixz="-3.61874835073682E-07" iyy="0.00037994517037233" iyz="6.55990634161634E-08" izz="0.000183024213670945" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://opus_description/meshes/lf_hip_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="FL_hip_joint" type="revolute">
+    <origin xyz="0.144000000000001 0.0500001125564163 0.0482497282672306" rpy="0 0 0" />
+    <parent link="base" />
+    <child link="FL_hip" />
+    <axis xyz="1 0 0" />
+    <limit lower="-0.73" upper="0.73" effort="23.7" velocity="30.1" />
+  </joint>
+  <link name="FL_thigh">
+    <inertial>
+      <origin xyz="-0.00136345411573746 0.0459649810820244 -0.0271689920229023" rpy="0 0 0" />
+      <mass value="0.461376323726676" />
+      <inertia ixx="0.000905285062406361" ixy="3.60495132275914E-08" ixz="-5.63941815622834E-05" iyy="0.00109295536209863" iyz="1.06579895070109E-06" izz="0.000212838398937657" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://opus_description/meshes/lf_thigh_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="FL_thigh_joint" type="revolute">
+    <origin xyz="0.065638 0.02255 0" rpy="0 0 0" />
+    <parent link="FL_hip" />
+    <child link="FL_thigh" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1.5708" upper="3.4907" effort="23.7" velocity="30.1" />
+  </joint>
+  <link name="FL_calf">
+    <inertial>
+      <origin xyz="-0.00637805475619668 -0.0129775465071396 -0.0816496106343834" rpy="0 0 0" />
+      <mass value="0.23668560242795" />
+      <inertia ixx="0.000738877694802789" ixy="1.69494119135385E-09" ixz="-3.18542090337784E-05" iyy="0.000773731782387425" iyz="-4.34956105873426E-08" izz="6.51442276282739E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://opus_description/meshes/lf_calf_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="FL_calf_joint" type="revolute">
+    <origin xyz="-0.0081819 0.075 -0.19982" rpy="0 0 0" />
+    <parent link="FL_thigh" />
+    <child link="FL_calf" />
+    <axis xyz="0 1 0" />
+    <limit lower="-2.7227" upper="-0.83776" effort="45.43" velocity="15.70" />
+  </joint>
+  <link name="FL_foot">
+    <inertial>
+      <origin xyz="0.00774622757589527 -0.00172662675089508 0.137413589991573" rpy="0 0 0" />
+      <mass value="0.23668560242795" />
+      <inertia ixx="0.000738877694802789" ixy="1.69494119135349E-09" ixz="-3.18542090337784E-05" iyy="0.000773731782387424" iyz="-4.34956105873412E-08" izz="6.51442276282739E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://opus_description/meshes/lf_foot_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="lf_foot_joint" type="fixed" dont_collapse="true">
+    <origin xyz="-0.014124 -0.011251 -0.21906" rpy="0 0 0" />
+    <parent link="FL_calf" />
+    <child link="FL_foot" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="RR_hip">
+    <inertial>
+      <origin xyz="-0.0515021948511323 -0.00222231213263702 -6.21173803695418E-05" rpy="0 0 0" />
+      <mass value="0.306008924067357" />
+      <inertia ixx="0.000250367719117367" ixy="4.32432717499299E-08" ixz="3.61874862307623E-07" iyy="0.00037994517029666" iyz="-6.55990795475312E-08" izz="0.000183024213672886" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://opus_description/meshes/rb_hip_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="RR_hip_joint" type="revolute">
+    <origin xyz="-0.144000000000003 -0.0500001125564116 0.0482497282672306" rpy="0 0 0" />
+    <parent link="base" />
+    <child link="RR_hip" />
+    <axis xyz="1 0 0" />
+    <limit lower="-0.73" upper="0.73" effort="23.7" velocity="30.1" />
+  </joint>
+  <link name="RR_thigh">
+    <inertial>
+      <origin xyz="-0.00049376683152591 -0.045961429074848 -0.0270986325616877" rpy="0 0 0" />
+      <mass value="0.462514190159318" />
+      <inertia ixx="0.000910684965427579" ixy="5.28372715600262E-08" ixz="-2.23767437861736E-05" iyy="0.00109476278399585" iyz="-7.30778170769492E-07" izz="0.000209419262915757" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://opus_description/meshes/rb_thigh_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="RR_thigh_joint" type="revolute">
+    <origin xyz="-0.065638 -0.02255 0" rpy="0 0 0" />
+    <parent link="RR_hip" />
+    <child link="RR_thigh" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1.5708" upper="3.4907" effort="23.7" velocity="30.1" />
+  </joint>
+  <link name="RR_calf">
+    <inertial>
+      <origin xyz="-0.0019824474237673 0.022022486289509 -0.0818740343837849" rpy="0 0 0" />
+      <mass value="0.236684973649755" />
+      <inertia ixx="0.000740350686725713" ixy="4.01961779533655E-09" ixz="4.47188730654452E-06" iyy="0.000773731766323117" iyz="-4.34110397559039E-08" izz="6.36709393465261E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://opus_description/meshes/rb_calf_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="RR_calf_joint" type="revolute">
+    <origin xyz="0.00025667 -0.082956 -0.2" rpy="0 0 0" />
+    <parent link="RR_thigh" />
+    <child link="RR_calf" />
+    <axis xyz="0 1 0" />
+    <limit lower="-2.7227" upper="-0.83776" effort="45.43" velocity="15.70" />
+  </joint>
+  <link name="RR_foot">
+    <inertial>
+      <origin xyz="0.000352865771800825 -0.0017265939539064 0.137631609124866" rpy="0 0 0" />
+      <mass value="0.236684973649755" />
+      <inertia ixx="0.000740350686725713" ixy="4.01961779533637E-09" ixz="4.47188730654452E-06" iyy="0.000773731766323117" iyz="-4.34110397559041E-08" izz="6.36709393465261E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://opus_description/meshes/rb_foot_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="rb_foot_joint" type="fixed" dont_collapse="true">
+    <origin xyz="-0.0023353 0.023749 -0.21951" rpy="0 0 0" />
+    <parent link="RR_calf" />
+    <child link="RR_foot" />
+    <axis xyz="0 0 0" />
+  </joint>
+  <link name="RL_hip">
+    <inertial>
+      <origin xyz="-0.0515021949155403 0.00222231208239754 6.21173272657982E-05" rpy="0 0 0" />
+      <mass value="0.306008924900966" />
+      <inertia ixx="0.00025036771946068" ixy="-4.3243305399836E-08" ixz="-3.61874995210539E-07" iyy="0.000379945170655317" iyz="-6.55991575319734E-08" izz="0.000183024213722104" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://opus_description/meshes/lb_hip_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="1 1 1 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="RL_hip_joint" type="revolute">
+    <origin xyz="-0.144000000000003 0.0499998874435886 0.0482497282621224" rpy="0 0 0" />
+    <parent link="base" />
+    <child link="RL_hip" />
+    <axis xyz="1 0 0" />
+    <limit lower="-0.73" upper="0.73" effort="23.7" velocity="30.1" />
+  </joint>
+  <link name="RL_thigh">
+    <inertial>
+      <origin xyz="9.80946395374716E-05 0.0459649815840338 -0.0272030058983804" rpy="0 0 0" />
+      <mass value="0.461376318530347" />
+      <inertia ixx="0.000909337101214224" ixy="-2.12600422275821E-08" ixz="-1.89225780326769E-05" iyy="0.00109295536113926" iyz="1.06619654949396E-06" izz="0.000208786358998912" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://opus_description/meshes/lb_thigh_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="RL_thigh_joint" type="revolute">
+    <origin xyz="-0.065638 0.02255 0" rpy="0 0 0" />
+    <parent link="RL_hip" />
+    <child link="RL_thigh" />
+    <axis xyz="0 1 0" />
+    <limit lower="-1.5708" upper="3.4907" effort="23.7" velocity="30.1" />
+  </joint>
+  <link name="RL_calf">
+    <inertial>
+      <origin xyz="-0.00198244675544967 -0.0129775145148006 -0.0818740291786708" rpy="0 0 0" />
+      <mass value="0.236684962799056" />
+      <inertia ixx="0.000740350683352181" ixy="4.01650983629627E-09" ixz="4.47188571109537E-06" iyy="0.000773731763054096" iyz="-4.34092577164789E-08" izz="6.36709347475535E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://opus_description/meshes/lb_calf_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="RL_calf_joint" type="revolute">
+    <origin xyz="0.0025645 0.075 -0.19997" rpy="0 0 0" />
+    <parent link="RL_thigh" />
+    <child link="RL_calf" />
+    <axis xyz="0 1 0" />
+    <limit lower="-2.7227" upper="-0.83776" effort="45.43" velocity="15.70" />
+  </joint>
+  <link name="RL_foot">
+    <inertial>
+      <origin xyz="0.000352866440261668 -0.00172659475855474 0.137631614330018" rpy="0 0 0" />
+      <mass value="0.236684962799056" />
+      <inertia ixx="0.000740350683352181" ixy="4.01650983629632E-09" ixz="4.47188571109537E-06" iyy="0.000773731763054096" iyz="-4.34092577164799E-08" izz="6.36709347475535E-05" />
+    </inertial>
+    <visual>
+      <origin xyz="0 0 0" rpy="0 0 0" />
+      <geometry>
+        <mesh filename="package://opus_description/meshes/lb_foot_link.STL" />
+      </geometry>
+      <material name="">
+        <color rgba="0.792156862745098 0.819607843137255 0.933333333333333 1" />
+      </material>
+    </visual>
+  </link>
+  <joint name="lb_foot_joint" type="fixed" dont_collapse="true">
+    <origin xyz="-0.0023353 -0.011251 -0.21951" rpy="0 0 0" />
+    <parent link="RL_calf" />
+    <child link="RL_foot" />
+    <axis xyz="0 0 0" />
+  </joint>
+</robot>

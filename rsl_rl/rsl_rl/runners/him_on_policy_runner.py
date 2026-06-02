@@ -242,6 +242,10 @@ class HIMOnPolicyRunner:
             self.alg.optimizer.load_state_dict(loaded_dict['optimizer_state_dict'])
             self.alg.actor_critic.estimator.optimizer.load_state_dict(loaded_dict['estimator_optimizer_state_dict'])
         self.current_learning_iteration = loaded_dict['iter']
+        if self.current_learning_iteration == 0:
+            model_name = os.path.basename(path)
+            if model_name.startswith('model_') and model_name.endswith('.pt'):
+                self.current_learning_iteration = int(model_name[len('model_'):-len('.pt')])
         return loaded_dict['infos']
 
     def get_inference_policy(self, device=None):
